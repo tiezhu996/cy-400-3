@@ -26,4 +26,13 @@ CREATE TABLE IF NOT EXISTS highlights (
   quote TEXT NOT NULL,
   annotation TEXT
 );
+CREATE TABLE IF NOT EXISTS reading_records (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  book_id INTEGER NOT NULL,
+  start_at TEXT NOT NULL,
+  end_at TEXT NOT NULL,
+  start_page INTEGER,
+  end_page INTEGER,
+  minutes INTEGER NOT NULL
+);
 `;

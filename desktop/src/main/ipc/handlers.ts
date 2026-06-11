@@ -8,4 +8,6 @@ export function registerIpcHandlers(): void {
   ipcMain.handle('notes:save', (_event, note) => repository.saveNote(note));
   ipcMain.handle('highlights:list', () => repository.listHighlights());
   ipcMain.handle('highlights:create', (_event, highlight) => repository.createHighlight(highlight));
+  ipcMain.handle('reading-records:list', () => repository.listReadingRecords());
+  ipcMain.handle('reading-records:create', (_event, record) => repository.createReadingRecord(record));
 }

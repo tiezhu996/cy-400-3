@@ -7,4 +7,6 @@ contextBridge.exposeInMainWorld('readingApi', {
   saveNote: (note: unknown) => ipcRenderer.invoke('notes:save', note),
   listHighlights: () => ipcRenderer.invoke('highlights:list'),
   createHighlight: (highlight: unknown) => ipcRenderer.invoke('highlights:create', highlight),
+  listReadingRecords: () => ipcRenderer.invoke('reading-records:list'),
+  createReadingRecord: (record: unknown) => ipcRenderer.invoke('reading-records:create', record),
 });

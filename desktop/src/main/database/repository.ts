@@ -27,4 +27,11 @@ export const repository = {
   createHighlight(highlight: Record<string, unknown>) {
     return db.prepare('INSERT INTO highlights(book_id, page, quote, annotation) VALUES(@bookId, @page, @quote, @annotation)').run(highlight);
   },
+  listReadingRecords() {
+    return db.prepare('SELECT * FROM reading_records ORDER BY start_at DESC').all();
+  },
+  createReadingRecord(record: Record<string, unknown>) {
+    const stmt = db.prepare('INSERT INTO reading_records(book_id, start_at, end_at, start_page, end_page, minutes) VALUES(@bookId, @startAt, @endAt, @startPage, @endPage, @minutes)');
+    return stmt.run(record);
+  },
 };
